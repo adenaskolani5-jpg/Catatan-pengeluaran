@@ -252,7 +252,7 @@
   }
 
   /* ========== Stats ========== */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 8px; }
   .stat {
     position: relative; overflow: hidden;
     padding: 20px 22px; border-radius: 18px;
@@ -1331,6 +1331,53 @@
   .about-section { padding-left: 12px; }
 }
 /* ============================================================
+   PERIODE GAJI
+   ============================================================ */
+.gaji-period {
+  margin-top: 13px;
+  padding: 12px;
+  background: rgba(127,127,127,.045);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+.gaji-period-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-top: 7px;
+}
+.gaji-period-row .range-sep {
+  color: var(--mute);
+  font-weight: 700;
+}
+.gaji-period-hint {
+  display: block;
+  font-size: 11px;
+  color: var(--mute);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.gaji-period-hint b { color: var(--text); }
+/* ============================================================
+   EXPORT SCOPE MODAL
+   ============================================================ */
+.export-scope-list { display: flex; flex-direction: column; gap: 10px; }
+.export-scope-btn {
+  width: 100%; text-align: left; cursor: pointer;
+  padding: 13px 14px; border-radius: 12px;
+  background: rgba(127,127,127,.05);
+  border: 1.5px solid var(--border);
+  color: var(--text); font-family: inherit;
+  transition: all .22s;
+}
+.export-scope-btn:hover { border-color: var(--border-2); background: rgba(127,127,127,.1); transform: translateY(-1px); }
+.export-scope-btn:active { transform: scale(.99); }
+.export-scope-btn .es-title { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+.export-scope-btn .es-desc { display: block; font-size: 11.5px; color: var(--mute); margin-top: 3px; line-height: 1.45; font-weight: 500; }
+.export-scope-note { font-size: 11.5px; color: var(--mute); margin-top: 14px; text-align: center; }
+.export-scope-note b { color: var(--dim); }
+/* ============================================================
    RANGE SELECTOR (Dashboard)
    ============================================================ */
 .range-bar {
@@ -1890,6 +1937,24 @@
   font-weight: 600;
   letter-spacing: -.005em;
 }
+.sb-pct {
+  min-width: 44px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 7px;
+  border-radius: 99px;
+  color: var(--amber);
+  background: rgba(251,191,36,.14);
+  border: 1px solid rgba(251,191,36,.35);
+  flex: none;
+}
+#sbAsetRow .sb-pct {
+  color: var(--violet);
+  background: rgba(167,139,250,.14);
+  border-color: rgba(167,139,250,.35);
+}
 .sb-val {
   color: var(--text);
   font-weight: 700;
@@ -1922,6 +1987,70 @@
   .nature-segmented button { padding: 9px 10px; }
   .nature-segmented button span { font-size: 12px; }
   .nature-segmented button small { font-size: 9.5px; }
+}
+/* ===== TRANSPARANSI — simpel & profesional ===== */
+.transparency-card{margin-top:0;margin-bottom:16px;border-top-left-radius:14px;border-top-right-radius:14px}
+.transparency-card .card-head{padding-top:14px}
+.trans-simple{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:4px 20px 0}
+.trans-col{padding:10px 0}
+.trans-col + .trans-col{border-left:1px solid var(--border);padding-left:20px;margin-left:20px}
+.trans-col-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.trans-col-head span{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mute)}
+.trans-col-head b{font-size:15px;letter-spacing:-.02em}
+.trans-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+.trans-row + .trans-row{border-top:1px dashed var(--border)}
+.trans-row .tr-label{font-size:12.5px;color:var(--dim);font-weight:600}
+.tr-right{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:128px}
+.trans-row .tr-val{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tr-label{display:flex;align-items:center;gap:8px}
+.tr-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.trans-row .tr-pct{min-width:44px;text-align:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;padding:3px 7px;border-radius:99px;color:var(--pct);background:color-mix(in srgb, var(--pct) 14%, transparent);border:1px solid color-mix(in srgb, var(--pct) 35%, transparent)}
+.tr-track{height:4px;background:rgba(127,127,127,.12);border-radius:99px;overflow:hidden;margin:2px 0 6px}
+.tr-fill{height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.7,.3,1)}
+.trans-nature{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
+.trans-nature .trans-row{padding:2px 0;border:0}
+@media(max-width:720px){
+  .trans-simple{grid-template-columns:1fr;padding:4px 16px 0}
+  .trans-col + .trans-col{border-left:0;padding-left:0;margin-left:0;border-top:1px solid var(--border);margin-top:6px;padding-top:14px}
+}
+
+/* ===== REKAP PERHITUNGAN — gaya Excel ===== */
+.rekap{margin:0 20px 12px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(127,127,127,.03)}
+.rekap-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 14px}
+.rekap-row + .rekap-row{border-top:1px solid var(--border)}
+.rekap-row .rk-label{font-size:12.5px;color:var(--dim);font-weight:600}
+.rekap-row .rk-label small{display:block;font-size:10.5px;color:var(--mute);font-weight:500;margin-top:1px}
+.rekap-row .rk-val{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rekap-row.plus .rk-val{color:var(--emerald)}
+.rekap-row.minus .rk-val{color:var(--rose)}
+.rekap-row.total{background:rgba(52,211,153,.07);border-top:2px solid var(--emerald)}
+.rekap-row.total .rk-label{color:var(--text);font-weight:800}
+.rekap-row.total .rk-val{font-size:15px;color:var(--emerald)}
+.rekap-row.total.neg{background:rgba(251,113,133,.07);border-top-color:var(--rose)}
+.rekap-row.total.neg .rk-val{color:var(--rose)}
+
+/* ===== RINGKASAN RAPI 4 BARIS ===== */
+.trans-summary{margin:0 20px 16px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.sum-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 14px}
+.sum-row + .sum-row{border-top:1px dashed var(--border)}
+.sum-row .sum-k{font-size:12px;color:var(--mute);font-weight:600}
+.sum-row .sum-v{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+/* ===== BRIDGE ASLI — anti kepotong di HP ===== */
+.trans-bridge{margin:0 20px 12px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(127,127,127,.03)}
+.bridge-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 14px}
+.bridge-op{text-align:center;color:var(--mute);font-weight:800;font-size:12px;line-height:1;padding:2px 0}
+.bridge-k{font-size:12.5px;color:var(--dim);font-weight:600}
+.bridge-v{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.bridge-v.plus{color:var(--emerald)}
+.bridge-v.minus{color:var(--rose)}
+.bridge-row.final{background:rgba(52,211,153,.07);border-top:2px solid var(--emerald)}
+.bridge-row.final .bridge-k{color:var(--text);font-weight:800}
+.bridge-row.final .bridge-v{font-size:15px;color:var(--emerald)}
+.trans-note{margin:0 20px 16px;font-size:12.5px;line-height:1.65;color:var(--dim)}
+.trans-note b{color:var(--text)}
+@media(max-width:720px){
+  .trans-bridge{margin:0 16px 10px}
+  .trans-note{margin:0 16px 14px}
 }
 </style>
 </head>
@@ -1995,11 +2124,13 @@
     <div class="sb-row" id="sbKonsumsiRow">
       <span class="sb-dot" style="background:var(--amber)"></span>
       <span class="sb-name">Konsumsi</span>
+      <span class="sb-pct" id="sbKonsumsiPct">0%</span>
       <span class="sb-val" id="sbKonsumsiVal">Rp 0</span>
     </div>
     <div class="sb-row" id="sbAsetRow" hidden>
       <span class="sb-dot" style="background:var(--violet)"></span>
       <span class="sb-name">Aset</span>
+      <span class="sb-pct" id="sbAsetPct">0%</span>
       <span class="sb-val" id="sbAsetVal">Rp 0</span>
     </div>
     <div class="stat-insight" id="expenseInsight" hidden></div>
@@ -2013,43 +2144,23 @@
           </div>
 </section>
 
-<!-- ===== Rincian Dana ===== -->
-<div class="card fund-card">
+<!-- ===== PATCH: TRANSPARANSI TOTAL DANA ===== -->
+<div class="card transparency-card">
   <div class="card-head">
-    <div class="card-title">Rincian Dana<small>Alokasi pemasukan &amp; pemakaian</small></div>
+    <div class="card-title">Transparansi Dana<small>Total Rp masuk & keluar dari semua sumber</small></div>
   </div>
-  <div class="fund-grid">
-    <div class="fund-item non-gaji">
-      <div class="fund-head">
-        <div class="fund-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="8" cy="8" r="6"/>
-            <path d="M18.09 10.37A6 6 0 1 1 10.34 18"/>
-            <path d="M7 6h1v4"/>
-            <path d="m16.71 13.88.7.71-2.82 2.82"/>
-          </svg>
-        </div>
-        <div class="fund-label">Non-Gaji<small>Tip · Bonus · Lainnya</small></div>
-      </div>
-      <div class="fund-value zero" id="nonGajiVal">Rp 0</div>
-      <div class="fund-bar"><div class="fund-bar-fill" id="nonGajiBar"></div></div>
-      <div class="fund-sub" id="nonGajiSub">Belum ada pemasukan non-gaji</div>
+  <div class="trans-simple">
+    <div class="trans-col">
+      <div class="trans-col-head"><span>MASUK</span><b id="transInTotal">Rp 0</b></div>
+      <div id="transInList"></div>
     </div>
-    <div class="fund-item gaji">
-      <div class="fund-head">
-        <div class="fund-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="7" width="20" height="14" rx="2"/>
-            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-          </svg>
-        </div>
-        <div class="fund-label">Gaji<small>Gaji utama</small></div>
-      </div>
-      <div class="fund-value zero" id="gajiVal">Rp 0</div>
-      <div class="fund-bar"><div class="fund-bar-fill" id="gajiBar"></div></div>
-      <div class="fund-sub" id="gajiSub">Belum ada pemasukan gaji</div>
+    <div class="trans-col">
+      <div class="trans-col-head"><span>KELUAR</span><b id="transOutTotal">Rp 0</b></div>
+      <div id="transOutList"></div>
+      <div id="transNatureSplit"></div>
     </div>
-  </div>
+  </div>  
+  
 </div>
 
 <section class="charts">
@@ -2165,6 +2276,21 @@
                 <option value="Sekali">Sekali</option>
               </select>
             </div>
+            <div class="gaji-period" id="gajiPeriodFields" hidden>
+              <label class="field-label" style="margin-bottom:0">Periode Gaji</label>
+              <div class="gaji-period-row">
+                <input type="month" id="gajiFromMonth" class="input">
+                <span class="range-sep">→</span>
+                <input type="month" id="gajiToMonth" class="input">
+              </div>
+              <div class="chips" id="gajiDurationChips" style="margin-top:10px">
+                <button type="button" class="chip" data-months="1">1 bulan</button>
+                <button type="button" class="chip" data-months="3">3 bulan</button>
+                <button type="button" class="chip" data-months="6">6 bulan</button>
+                <button type="button" class="chip" data-months="12">12 bulan</button>
+              </div>
+              <span class="gaji-period-hint" id="gajiPeriodHint">—</span>
+            </div>
           </div>
 
           <div class="field" style="margin-top:14px">
@@ -2274,12 +2400,12 @@
           <h4>Ekspor Data</h4>
           <button class="settings-action pdf" id="exportPdf">
             <span class="sa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
-            <span class="sa-text">Export PDF<small>Laporan bulan ini</small></span>
+            <span class="sa-text">Export PDF<small>Pilih isi: Semua / Masuk / Keluar</small></span>
             <span class="sa-arrow">›</span>
           </button>
           <button class="settings-action xls" id="exportXlsx">
             <span class="sa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h8"/></svg></span>
-            <span class="sa-text">Export Excel<small>Transaksi + ringkasan</small></span>
+            <span class="sa-text">Export Excel<small>Pilih isi: Semua / Masuk / Keluar</small></span>
             <span class="sa-arrow">›</span>
           </button>
           <button class="settings-action json" id="exportJson">
@@ -2535,6 +2661,36 @@
           <button type="submit" class="btn-primary">Simpan</button>
         </div>
       </form>
+    </div>
+  </div>
+</div>
+<!-- ============ Modal Pilih Isi Export ============ -->
+<div class="modal-overlay" id="exportScopeModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportScopeTitle" style="max-width:400px">
+    <button class="modal-close" id="exportScopeClose" aria-label="Tutup">×</button>
+    <div class="modal-scroll">
+      <div class="modal-hero">
+        <div class="about-logo edit-logo">⇩</div>
+        <div class="about-hero-text">
+          <div class="about-name" id="exportScopeTitle">Export PDF</div>
+          <div class="about-sub" id="exportScopeSubtitle">Pilih isi laporan</div>
+        </div>
+      </div>
+      <div class="export-scope-list">
+        <button type="button" class="export-scope-btn" data-scope="all">
+          <span class="es-title">Semua</span>
+          <span class="es-desc">Ringkasan + riwayat pemasukan &amp; pengeluaran</span>
+        </button>
+        <button type="button" class="export-scope-btn" data-scope="income">
+          <span class="es-title">Pemasukan saja</span>
+          <span class="es-desc">Total per sumber Gaji / Tip / Bonus / Lainnya + riwayat pemasukan</span>
+        </button>
+        <button type="button" class="export-scope-btn" data-scope="expense">
+          <span class="es-title">Pengeluaran saja</span>
+          <span class="es-desc">Total per kategori + Konsumsi / Aset + riwayat pengeluaran</span>
+        </button>
+      </div>
+      <p class="export-scope-note" id="exportScopeNote">Periode: —</p>
     </div>
   </div>
 </div>
@@ -2906,10 +3062,10 @@ function renderAll() {
   try {
     renderMonthLabel();
     renderStats();
-    renderFunds();
     renderCategoryTotals();
     renderCharts();
     renderList();
+    renderTransparency();
     renderOpeningInput();
     positionFilterIndicator();
   } catch (e) { console.error('renderAll error:', e); }
@@ -3520,7 +3676,67 @@ return `
     </div>`;
 }).join('');
 }
+/* ===== PATCH: TRANSPARANSI TOTAL DANA ===== */
+function renderTransparency(){
+  const txs = getRangeTxs();
+  const opening = getRangeOpening();
 
+  // --- TOTAL MASUK per Sumber ---
+  const sources = ['Gaji','Tip','Bonus','Lainnya'];
+  const inBySource = {};
+  sources.forEach(s=> inBySource[s]=0);
+  txs.filter(t=>t.type==='income').forEach(t=>{
+    const s = t.source || 'Lainnya';
+    if(inBySource[s]===undefined) inBySource[s]=0;
+    inBySource[s]+=t.amount;
+  });
+  const totalIn = Object.values(inBySource).reduce((a,b)=>a+b,0);
+
+  // --- TOTAL KELUAR per Kategori ---
+  const cats = ['Kebutuhan','Jajan','Sosial'];
+  const outByCat = {};
+  cats.forEach(c=> outByCat[c]=0);
+  txs.filter(t=>t.type==='expense').forEach(t=>{
+    if(outByCat[t.category]===undefined) outByCat[t.category]=0;
+    outByCat[t.category]+=t.amount;
+  });
+  const totalOut = Object.values(outByCat).reduce((a,b)=>a+b,0);
+
+  // --- Sifat: Konsumsi vs Aset (total keluar) ---
+  const konsumsi = txs.filter(t=>t.type==='expense' && (t.nature||'Konsumsi')==='Konsumsi').reduce((s,t)=>s+t.amount,0);
+  const aset = txs.filter(t=>t.type==='expense' && t.nature==='Aset').reduce((s,t)=>s+t.amount,0);
+
+  // --- Tulis Total ---
+  document.getElementById('transInTotal').textContent = fmtRp(totalIn);
+  document.getElementById('transOutTotal').textContent = fmtRp(totalOut);
+
+  // --- List Masuk — persen berwarna per sumber ---
+  const inColors = {Gaji:'#38bdf8', Tip:'#34d399', Bonus:'#fbbf24', Lainnya:'#a78bfa'};
+  document.getElementById('transInList').innerHTML = sources.map(s=>{
+    const v = inBySource[s]||0;
+    const pct = totalIn ? Math.round(v/totalIn*100) : 0;
+    const col = inColors[s] || '#94a3b8';
+    return `<div class="trans-row"><span class="tr-label"><i class="tr-dot" style="background:${col};box-shadow:0 0 8px ${col}"></i>${s}</span><span class="tr-right"><b class="tr-val">${fmtRp(v)}</b><span class="tr-pct" style="--pct:${col}">${pct}%</span></span></div><div class="tr-track"><div class="tr-fill" style="width:${pct}%;background:${col}"></div></div>`;
+  }).join('') || '<div style="font-size:12px;color:var(--mute);padding:8px 0">Belum ada pemasukan</div>';
+
+  // --- List Keluar — persen berwarna per kategori ---
+  const outColors = {Kebutuhan:'#38bdf8', Jajan:'#fbbf24', Sosial:'#a78bfa'};
+  document.getElementById('transOutList').innerHTML = cats.map(c=>{
+    const v = outByCat[c]||0;
+    const pct = totalOut ? Math.round(v/totalOut*100) : 0;
+    const col = outColors[c] || '#94a3b8';
+    return `<div class="trans-row"><span class="tr-label"><i class="tr-dot" style="background:${col};box-shadow:0 0 8px ${col}"></i>${c}</span><span class="tr-right"><b class="tr-val">${fmtRp(v)}</b><span class="tr-pct" style="--pct:${col}">${pct}%</span></span></div><div class="tr-track"><div class="tr-fill" style="width:${pct}%;background:${col}"></div></div>`;
+  }).join('');
+
+  // --- Sifat: Konsumsi / Aset ---
+  const konsumsiPct = totalOut ? Math.round(konsumsi / totalOut * 100) : 0;
+  const asetPct = totalOut ? Math.round(aset / totalOut * 100) : 0;
+  document.getElementById('transNatureSplit').innerHTML = `
+    <div class="trans-nature">
+      <div class="trans-row"><span class="tr-label"><i class="tr-dot" style="background:var(--amber);box-shadow:0 0 8px var(--amber)"></i>Konsumsi</span><span class="tr-right"><b class="tr-val">${fmtRp(konsumsi)}</b><span class="tr-pct" style="--pct:var(--amber)">${konsumsiPct}%</span></span></div><div class="tr-track"><div class="tr-fill" style="width:${konsumsiPct}%;background:var(--amber)"></div></div>
+      <div class="trans-row"><span class="tr-label"><i class="tr-dot" style="background:var(--violet);box-shadow:0 0 8px var(--violet)"></i>Aset</span><span class="tr-right"><b class="tr-val">${fmtRp(aset)}</b><span class="tr-pct" style="--pct:var(--violet)">${asetPct}%</span></span></div><div class="tr-track"><div class="tr-fill" style="width:${asetPct}%;background:var(--violet)"></div></div>
+    </div>`;
+}
 /* =========================================================
    FORM
    ========================================================= */
@@ -3542,6 +3758,7 @@ function setFormType(type) {
     document.querySelectorAll('#natureSwitch button').forEach(b =>
       b.classList.toggle('active', b.dataset.nature === 'Konsumsi'));
   }
+  updateGajiPeriodVisibility();
 }
 
 document.getElementById('typeSwitch').addEventListener('click', e => {
@@ -3561,6 +3778,63 @@ document.getElementById('sourceChips').addEventListener('click', e => {
   formSrc = chip.dataset.src;
   document.querySelectorAll('#sourceChips .chip').forEach(c =>
     c.classList.toggle('active', c === chip));
+  updateGajiPeriodVisibility();
+});
+
+/* ---------- Periode Gaji: dari bulan s/d bulan / berapa bulan ---------- */
+function updateGajiPeriodVisibility() {
+  const wrap = document.getElementById('gajiPeriodFields');
+  if (!wrap) return;
+  const show = formType === 'income' && formSrc === 'Gaji';
+  wrap.hidden = !show;
+  if (show) {
+    const cur = monthKeyOf(viewDate);
+    const fromEl = document.getElementById('gajiFromMonth');
+    const toEl = document.getElementById('gajiToMonth');
+    if (fromEl && !fromEl.value) fromEl.value = cur;
+    if (toEl && !toEl.value) toEl.value = fromEl.value || cur;
+    syncGajiPeriodHint();
+  }
+}
+function syncGajiPeriodHint() {
+  const hint = document.getElementById('gajiPeriodHint');
+  const fromEl = document.getElementById('gajiFromMonth');
+  const toEl = document.getElementById('gajiToMonth');
+  if (!hint || !fromEl || !toEl) return;
+  const from = fromEl.value || monthKeyOf(viewDate);
+  const to = toEl.value || from;
+  const months = getAllMonthsBetween(from < to ? from : to, from < to ? to : from);
+  const [fy, fm] = months[0].split('-').map(Number);
+  const [ly, lm] = months[months.length - 1].split('-').map(Number);
+  const fmt = (y, m) => `${MONTHS_SHORT[m - 1]} ${y}`;
+  hint.innerHTML = months.length <= 1
+    ? `Gaji untuk <b>1 bulan</b> — ${fmt(fy, fm)}.`
+    : `Gaji untuk <b>${months.length} bulan</b> — ${fmt(fy, fm)} s/d ${fmt(ly, lm)}. Akan dibuat ${months.length} transaksi, 1 per bulan.`;
+  document.querySelectorAll('#gajiDurationChips .chip').forEach(c =>
+    c.classList.toggle('active', Number(c.dataset.months) === months.length));
+}
+document.getElementById('gajiFromMonth')?.addEventListener('change', e => {
+  const toEl = document.getElementById('gajiToMonth');
+  if (toEl && toEl.value && toEl.value < e.target.value) toEl.value = e.target.value;
+  syncGajiPeriodHint();
+});
+document.getElementById('gajiToMonth')?.addEventListener('change', e => {
+  const fromEl = document.getElementById('gajiFromMonth');
+  if (fromEl && fromEl.value && fromEl.value > e.target.value) fromEl.value = e.target.value;
+  syncGajiPeriodHint();
+});
+document.getElementById('gajiDurationChips')?.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  const n = Number(chip.dataset.months) || 1;
+  const fromEl = document.getElementById('gajiFromMonth');
+  const toEl = document.getElementById('gajiToMonth');
+  if (!fromEl || !toEl) return;
+  if (!fromEl.value) fromEl.value = monthKeyOf(viewDate);
+  const [y, m] = fromEl.value.split('-').map(Number);
+  const end = new Date(y, m - 1 + n - 1, 1);
+  toEl.value = `${end.getFullYear()}-${pad(end.getMonth() + 1)}`;
+  syncGajiPeriodHint();
 });
 document.getElementById('natureSwitch').addEventListener('click', e => {
   const btn = e.target.closest('button[data-nature]');
@@ -3586,6 +3860,7 @@ document.getElementById('openingBalance').addEventListener('input', e => {
   if (v && isFinite(v)) state.opening[key] = v; else delete state.opening[key];
   save();
   renderStats();
+  renderTransparency();
 });
 
 /* ---------- Breakdown Konsumsi vs Aset di kartu Pengeluaran ---------- */
@@ -3612,6 +3887,10 @@ function renderExpenseBreakdown(txs, expenseTotal) {
   const asetVal = document.getElementById('sbAsetVal');
   if (konsumsiVal) konsumsiVal.textContent = fmtRp(expenseKonsumsi);
   if (asetVal) asetVal.textContent = fmtRp(expenseAset);
+  const konsumsiPct = document.getElementById('sbKonsumsiPct');
+  const asetPct = document.getElementById('sbAsetPct');
+  if (konsumsiPct) konsumsiPct.textContent = (expenseTotal ? Math.round(expenseKonsumsi / expenseTotal * 100) : 0) + '%';
+  if (asetPct) asetPct.textContent = (expenseTotal ? Math.round(expenseAset / expenseTotal * 100) : 0) + '%';
 
   // === Insight naratif (hanya mode "Bulan ini") ===
   if (!insightEl) return;
@@ -3659,20 +3938,41 @@ document.getElementById('txForm').addEventListener('submit', e => {
   if (!amount || amount <= 0 || !isFinite(amount)) { toast('Nominal harus lebih dari 0', true); amountInput.focus(); return; }
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('Pilih tanggal transaksi', true); return; }
 
-const tx = { id: uid(), type: formType, amount: Math.round(amount), date, note, createdAt: Date.now() };
+const baseTx = { type: formType, amount: Math.round(amount), note, createdAt: Date.now() };
 if (formType === 'expense') {
-  tx.category = formCat;
-  tx.nature = formNature;
+  baseTx.category = formCat;
+  baseTx.nature = formNature;
+  baseTx.date = date;
+  baseTx.id = uid();
+  state.transactions.push(baseTx);
 } else {
-  tx.source = formSrc;
-  tx.freq = document.getElementById('incomeFreq').value || 'Sekali';
+  baseTx.source = formSrc;
+  baseTx.freq = document.getElementById('incomeFreq').value || 'Sekali';
+  if (formSrc === 'Gaji') {
+    const fromEl = document.getElementById('gajiFromMonth');
+    const toEl = document.getElementById('gajiToMonth');
+    const from = (fromEl && fromEl.value) || date.slice(0, 7);
+    const to = (toEl && toEl.value) || from;
+    const months = getAllMonthsBetween(from < to ? from : to, from < to ? to : from);
+    const day = Number(date.slice(8, 10)) || 1;
+    months.forEach(mk => {
+      const [y, m] = mk.split('-').map(Number);
+      const lastDay = new Date(y, m, 0).getDate();
+      const d = Math.min(day, lastDay);
+      state.transactions.push({ ...baseTx, id: uid(), date: `${mk}-${pad(d)}` });
+    });
+  } else {
+    baseTx.date = date;
+    baseTx.id = uid();
+    state.transactions.push(baseTx);
+  }
 }
-state.transactions.push(tx);
 save();
 
 // Sinkronkan halaman Riwayat ke bulan transaksi baru (hanya jika bukan mode Semua)
 if (!historyViewAll) {
-  const [txY, txM] = date.slice(0, 7).split('-').map(Number);
+  const firstMonth = (formType === 'income' && formSrc === 'Gaji' && document.getElementById('gajiFromMonth')?.value) || date.slice(0, 7);
+  const [txY, txM] = firstMonth.split('-').map(Number);
   if (txY && txM) {
     historyDate = new Date(txY, txM - 1, 1);
     renderHistoryMonthLabel();
@@ -4182,93 +4482,106 @@ document.getElementById('themeSegmented').addEventListener('click', e => {
 /* =========================================================
    EXPORT / IMPORT
    ========================================================= */
-document.getElementById('exportPdf').addEventListener('click', () => {
+document.getElementById('exportPdf').addEventListener('click', () => openExportScopeModal('pdf'));
+
+function doExportPdf(scope) {
   try {
     if (!window.jspdf || !window.jspdf.jsPDF) { toast('Library PDF belum siap', true); return; }
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
-const txs = monthTransactions().slice().sort((a, b) => a.date.localeCompare(b.date));
-const income = txs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-const expense = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-const expenseKonsumsi = txs.filter(t => t.type === 'expense' && (t.nature || 'Konsumsi') === 'Konsumsi').reduce((s, t) => s + t.amount, 0);
-const expenseAset = txs.filter(t => t.type === 'expense' && t.nature === 'Aset').reduce((s, t) => s + t.amount, 0);
-const balance = income - expense;
+    const txs = getExportTxs(scope);
+    const scopeLabel = getExportScopeLabel(scope);
 
     doc.setFontSize(18); doc.setFont(undefined, 'bold');
     doc.text('Laporan Keuangan Dompet', 14, 20);
     doc.setFontSize(10); doc.setFont(undefined, 'normal');
-    doc.text(`Periode: ${MONTHS[viewDate.getMonth()]} ${viewDate.getFullYear()}`, 14, 28);
-    doc.text(`Dibuat: ${new Date().toLocaleString('id-ID')}`, 14, 34);
-    doc.setFontSize(11); doc.setFont(undefined, 'bold');
-    doc.text('Ringkasan', 14, 46);
-    doc.setFont(undefined, 'normal');
-doc.text(`Pemasukan  : ${fmtRp(income)}`, 14, 54);
-doc.text(`Pengeluaran: ${fmtRp(expense)}`, 14, 61);
-doc.text(`  ├ Konsumsi: ${fmtRp(expenseKonsumsi)}`, 14, 68);
-doc.text(`  └ Aset    : ${fmtRp(expenseAset)}`, 14, 75);
-doc.text(`Sisa       : ${fmtRp(balance)}${balance < 0 ? ' (minus)' : ''}`, 14, 82);
+    doc.text(`Periode: ${getExportPeriodLabel()}`, 14, 28);
+    doc.text(`Isi: ${scopeLabel}`, 14, 34);
+    doc.text(`Dibuat: ${new Date().toLocaleString('id-ID')}`, 14, 40);
 
-const rows = txs.map(t => [
-  t.date,
-  t.type === 'income' ? 'Masuk' : 'Keluar',
-  t.type === 'income' ? (t.source || '-') : t.category,
-  t.type === 'expense' ? (t.nature || 'Konsumsi') : '-',
-  t.note || '-',
-  (t.type === 'income' ? '+' : '-') + fmtRp(t.amount)
-]);
-doc.autoTable({
-  head: [['Tanggal', 'Tipe', 'Kategori/Sumber', 'Sifat', 'Keterangan', 'Nominal']],
-  body: rows, startY: 92,
-  styles: { fontSize: 8, cellPadding: 2 },
-  columnStyles: {
-    0: { cellWidth: 21 },
-    1: { cellWidth: 15 },
-    2: { cellWidth: 26 },
-    3: { cellWidth: 18 },
-    4: { cellWidth: 'auto' },
-    5: { cellWidth: 24 }
-  },
-  headStyles: { fillColor: [16, 185, 129], textColor: 255, fontStyle: 'bold' },
-  alternateRowStyles: { fillColor: [245, 247, 251] }
-});
-    doc.save(`dompet-${monthKeyOf(viewDate)}.pdf`);
+    // Ringkasan pakai autoTable, bukan doc.text + spasi manual
+    doc.setFontSize(11); doc.setFont(undefined, 'bold');
+    doc.text('Ringkasan', 14, 50);
+    doc.autoTable({
+      body: buildExportSummary(scope, txs),
+      startY: 54,
+      styles: { fontSize: 10, cellPadding: 3 },
+      columnStyles: {
+        0: { cellWidth: 90, fontStyle: 'normal' },
+        1: { cellWidth: 'auto', halign: 'right', fontStyle: 'bold' }
+      },
+      theme: 'plain',
+      didParseCell: (data) => {
+        if (data.row.index === 0) data.cell.styles.fontStyle = 'bold';
+      }
+    });
+
+    const rows = txs.map(t => [
+      fmtDateExport(t.date),
+      t.type === 'income' ? 'Masuk' : 'Keluar',
+      t.type === 'income' ? (t.source || '-') : t.category,
+      t.type === 'expense' ? (t.nature || 'Konsumsi') : '-',
+      t.note || '-',
+      (t.type === 'income' ? '+' : '-') + fmtRp(t.amount)
+    ]);
+    const afterSummary = doc.lastAutoTable.finalY + 8;
+    doc.setFontSize(11); doc.setFont(undefined, 'bold');
+    doc.text(txs.length ? `Riwayat ${scopeLabel}` : `Riwayat ${scopeLabel} — belum ada transaksi`, 14, afterSummary);
+    if (txs.length) {
+      doc.autoTable({
+        head: [['Tanggal', 'Tipe', 'Kategori / Sumber', 'Sifat', 'Keterangan', 'Nominal']],
+        body: rows, startY: afterSummary + 4,
+        styles: { fontSize: 8.5, cellPadding: 3, valign: 'middle' },
+        columnStyles: {
+          0: { cellWidth: 26 },
+          1: { cellWidth: 16 },
+          2: { cellWidth: 30 },
+          3: { cellWidth: 20 },
+          4: { cellWidth: 'auto' },
+          5: { cellWidth: 28, halign: 'right' }
+        },
+        headStyles: { fillColor: [16, 185, 129], textColor: 255, fontStyle: 'bold' },
+        alternateRowStyles: { fillColor: [245, 247, 251] }
+      });
+    }
+    doc.save(`dompet-${getExportScopeSuffix(scope)}-${getExportFileSuffix()}.pdf`);
     toast('PDF berhasil dibuat');
   } catch (err) { console.error(err); toast('Gagal membuat PDF', true); }
-});
+}
 
-document.getElementById('exportXlsx').addEventListener('click', () => {
+document.getElementById('exportXlsx').addEventListener('click', () => openExportScopeModal('xlsx'));
+
+function doExportXlsx(scope) {
   try {
     if (typeof XLSX === 'undefined') { toast('Library Excel belum siap', true); return; }
-    const txs = monthTransactions().slice().sort((a, b) => a.date.localeCompare(b.date));
-const income = txs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-const expense = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-const expenseKonsumsi = txs.filter(t => t.type === 'expense' && (t.nature || 'Konsumsi') === 'Konsumsi').reduce((s, t) => s + t.amount, 0);
-const expenseAset = txs.filter(t => t.type === 'expense' && t.nature === 'Aset').reduce((s, t) => s + t.amount, 0);
-const ws = XLSX.utils.aoa_to_sheet([
-  ['Laporan Keuangan Dompet'],
-  [`Periode: ${MONTHS[viewDate.getMonth()]} ${viewDate.getFullYear()}`],
-  [], ['Ringkasan'],
-  ['Pemasukan', income],
-  ['Pengeluaran', expense],
-  ['  - Konsumsi', expenseKonsumsi],
-  ['  - Aset', expenseAset],
-  ['Sisa', income - expense],
-  [], ['Tanggal', 'Tipe', 'Kategori/Sumber', 'Sifat', 'Keterangan', 'Nominal'],
-  ...txs.map(t => [
-    t.date,
-    t.type === 'income' ? 'Pemasukan' : 'Pengeluaran',
-    t.type === 'income' ? (t.source || '-') : t.category,
-    t.type === 'expense' ? (t.nature || 'Konsumsi') : '-',
-    t.note || '-', t.amount
-  ])
-]);
-ws['!cols'] = [{ wch: 12 }, { wch: 14 }, { wch: 18 }, { wch: 12 }, { wch: 30 }, { wch: 14 }];
+    const txs = getExportTxs(scope);
+    const scopeLabel = getExportScopeLabel(scope);
+    const summary = buildExportSummary(scope, txs);
+    const ws = XLSX.utils.aoa_to_sheet([
+      ['Laporan Keuangan Dompet'],
+      [`Periode: ${getExportPeriodLabel()}`],
+      [`Isi: ${scopeLabel}`],
+      [],
+      ['Ringkasan'],
+      ...summary,
+      [],
+      ['Tanggal', 'Tipe', 'Kategori / Sumber', 'Sifat', 'Keterangan', 'Nominal'],
+      ...txs.map(t => [
+        fmtDateExport(t.date),
+        t.type === 'income' ? 'Pemasukan' : 'Pengeluaran',
+        t.type === 'income' ? (t.source || '-') : t.category,
+        t.type === 'expense' ? (t.nature || 'Konsumsi') : '-',
+        t.note || '-',
+        (t.type === 'income' ? '+' : '-') + fmtRp(t.amount)
+      ])
+    ]);
+    ws['!cols'] = [{ wch: 16 }, { wch: 14 }, { wch: 20 }, { wch: 12 }, { wch: 32 }, { wch: 18 }];
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Laporan');
-    XLSX.writeFile(wb, `dompet-${monthKeyOf(viewDate)}.xlsx`);
+    XLSX.utils.book_append_sheet(wb, ws, scope === 'income' ? 'Pemasukan' : scope === 'expense' ? 'Pengeluaran' : 'Laporan');
+    XLSX.writeFile(wb, `dompet-${getExportScopeSuffix(scope)}-${getExportFileSuffix()}.xlsx`);
     toast('Excel berhasil dibuat');
   } catch (err) { console.error(err); toast('Gagal membuat Excel', true); }
-});
+}
 
 document.getElementById('exportJson').addEventListener('click', () => {
   try {
@@ -4465,6 +4778,104 @@ function updateBalanceStatLabel() {
     all: 'Sisa total'
   }[rangeMode] || 'Sisa';
 }
+function getExportPeriodLabel() {
+  if (rangeMode === 'month') return `${MONTHS[viewDate.getMonth()]} ${viewDate.getFullYear()}`;
+  if (rangeMode === 'range') {
+    const f = (rangeFromKey || monthKeyOf(viewDate)).split('-').map(Number);
+    const t = (rangeToKey || monthKeyOf(viewDate)).split('-').map(Number);
+    return `${MONTHS_SHORT[f[1] - 1]} ${f[0]} – ${MONTHS_SHORT[t[1] - 1]} ${t[0]}`;
+  }
+  if (rangeMode === 'year') return `Tahun ${rangeYearVal || viewDate.getFullYear()}`;
+  return 'Semua Waktu';
+}
+/* ---------- Export: scope Semua / Masuk / Keluar ---------- */
+let pendingExportFormat = 'pdf'; // 'pdf' | 'xlsx'
+let pendingExportScope = 'all';
+
+function getExportTxs(scope) {
+  const txs = getRangeTxs().slice().sort((a, b) => a.date.localeCompare(b.date));
+  if (scope === 'income') return txs.filter(t => t.type === 'income');
+  if (scope === 'expense') return txs.filter(t => t.type === 'expense');
+  return txs;
+}
+function getExportScopeLabel(scope) {
+  return scope === 'income' ? 'Pemasukan' : scope === 'expense' ? 'Pengeluaran' : 'Semua';
+}
+function getExportScopeSuffix(scope) {
+  return scope === 'income' ? 'pemasukan' : scope === 'expense' ? 'pengeluaran' : 'semua';
+}
+function fmtDateExport(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  if (isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+function buildExportSummary(scope, txs) {
+  const income = txs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+  const expense = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+  if (scope === 'income') {
+    const bySrc = {};
+    ['Gaji', 'Tip', 'Bonus', 'Lainnya'].forEach(s => bySrc[s] = 0);
+    txs.forEach(t => { const s = t.source || 'Lainnya'; if (bySrc[s] === undefined) bySrc[s] = 0; bySrc[s] += t.amount; });
+    return [
+      ['Total Pemasukan', fmtRp(income)],
+      ['Gaji', fmtRp(bySrc.Gaji)],
+      ['Tip', fmtRp(bySrc.Tip)],
+      ['Bonus', fmtRp(bySrc.Bonus)],
+      ['Lainnya', fmtRp(bySrc.Lainnya)],
+    ];
+  }
+  if (scope === 'expense') {
+    const byCat = { Kebutuhan: 0, Jajan: 0, Sosial: 0 };
+    txs.forEach(t => { if (byCat[t.category] !== undefined) byCat[t.category] += t.amount; });
+    const konsumsi = txs.filter(t => (t.nature || 'Konsumsi') === 'Konsumsi').reduce((s, t) => s + t.amount, 0);
+    const aset = txs.filter(t => t.nature === 'Aset').reduce((s, t) => s + t.amount, 0);
+    return [
+      ['Total Pengeluaran', fmtRp(expense)],
+      ['Kebutuhan', fmtRp(byCat.Kebutuhan)],
+      ['Jajan', fmtRp(byCat.Jajan)],
+      ['Sosial', fmtRp(byCat.Sosial)],
+      ['Konsumsi', fmtRp(konsumsi)],
+      ['Aset', fmtRp(aset)],
+    ];
+  }
+  const konsumsi = txs.filter(t => t.type === 'expense' && (t.nature || 'Konsumsi') === 'Konsumsi').reduce((s, t) => s + t.amount, 0);
+  const aset = txs.filter(t => t.type === 'expense' && t.nature === 'Aset').reduce((s, t) => s + t.amount, 0);
+  return [
+    ['Pemasukan', fmtRp(income)],
+    ['Pengeluaran', fmtRp(expense)],
+    ['Konsumsi', fmtRp(konsumsi)],
+    ['Aset', fmtRp(aset)],
+    ['Sisa', fmtSigned(income - expense)],
+  ];
+}
+function openExportScopeModal(format) {
+  pendingExportFormat = format;
+  const overlay = document.getElementById('exportScopeModal');
+  if (!overlay) return;
+  document.getElementById('exportScopeTitle').textContent = format === 'pdf' ? 'Export PDF' : 'Export Excel';
+  document.getElementById('exportScopeSubtitle').textContent = 'Pilih isi laporan';
+  document.getElementById('exportScopeNote').innerHTML = `Periode: <b>${getExportPeriodLabel()}</b> · Mengikuti filter Dashboard`;
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add('open'));
+  document.body.style.overflow = 'hidden';
+}
+function closeExportScopeModal() {
+  const overlay = document.getElementById('exportScopeModal');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { overlay.hidden = true; }, 260);
+}
+function runExportWithScope(scope) {
+  if (pendingExportFormat === 'pdf') doExportPdf(scope);
+  else doExportXlsx(scope);
+}
+function getExportFileSuffix() {
+  if (rangeMode === 'month') return monthKeyOf(viewDate);
+  if (rangeMode === 'range') return `${rangeFromKey || monthKeyOf(viewDate)}_sd_${rangeToKey || monthKeyOf(viewDate)}`;
+  if (rangeMode === 'year') return `tahun-${rangeYearVal || viewDate.getFullYear()}`;
+  return 'semua';
+}
 
 function updateRangeLabel() {
   const el = document.getElementById('rangeLabel');
@@ -4527,8 +4938,8 @@ function setRangeMode(mode) {
   updateBalanceStatLabel();
   updateRangeLabel();
   renderStats();
-  renderFunds();
   renderCharts();
+  renderTransparency();
 }
 
 function initRangeUI() {
@@ -4596,6 +5007,23 @@ function initDateInput() {
 window.addEventListener('error', e => console.error('Global error:', e.error));
 window.addEventListener('unhandledrejection', e => console.error('Unhandled rejection:', e.reason));
 
+// ===== Modal Pilih Isi Export =====
+(function initExportScopeModal() {
+  const overlay = document.getElementById('exportScopeModal');
+  if (!overlay) return;
+  document.getElementById('exportScopeClose')?.addEventListener('click', closeExportScopeModal);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeExportScopeModal(); });
+  overlay.querySelectorAll('.export-scope-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const scope = btn.dataset.scope || 'all';
+      closeExportScopeModal();
+      setTimeout(() => runExportWithScope(scope), 120);
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeExportScopeModal();
+  });
+})();
 // ===== Modal Tentang Aplikasi =====
 (function initAboutModal() {
   const overlay = document.getElementById('aboutModal');
