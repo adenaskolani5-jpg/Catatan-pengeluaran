@@ -2251,6 +2251,15 @@
         </div>
 
         <div class="card settings-card">
+          <h4>Profil</h4>
+          <button class="settings-action info" id="profileBtn">
+            <span class="sa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <span class="sa-text">Profil Pemilik<small id="profileSummary">Belum diisi</small></span>
+            <span class="sa-arrow">›</span>
+          </button>
+        </div>
+
+        <div class="card settings-card">
           <h4>Ekspor Data</h4>
           <button class="settings-action pdf" id="exportPdf">
             <span class="sa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
@@ -2518,6 +2527,33 @@
     </div>
   </div>
 </div>
+<!-- ============ Modal Profil Pemilik ============ -->
+<div class="modal-overlay" id="profileModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle" style="max-width:400px">
+    <button class="modal-close" id="profileClose" aria-label="Tutup">×</button>
+    <div class="modal-scroll">
+      <div class="modal-hero">
+        <div class="about-logo edit-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="about-hero-text">
+          <div class="about-name" id="profileTitle">Profil Pemilik</div>
+          <div class="about-sub">Disertakan saat download PDF / Excel</div>
+        </div>
+      </div>
+      <label class="field-label" for="ownerNameInput">Nama Pemilik</label>
+      <input id="ownerNameInput" class="input" placeholder="mis. Aden Askolani Fahri" maxlength="60" autocomplete="name">
+      <label class="field-label" for="ownerRoleInput" style="margin-top:13px">Jabatan <span style="text-transform:none;letter-spacing:0">(opsional)</span></label>
+      <input id="ownerRoleInput" class="input" placeholder="mis. Staff / Kasir / Admin" maxlength="60">
+      <label class="field-label" for="ownerCompanyInput" style="margin-top:13px">Perusahaan <span style="text-transform:none;letter-spacing:0">(opsional)</span></label>
+      <input id="ownerCompanyInput" class="input" placeholder="mis. Nama toko / perusahaan" maxlength="60">
+      <div class="edit-actions">
+        <button type="button" class="btn-secondary" id="profileCancelBtn">Batal</button>
+        <button type="button" class="btn-primary" id="profileSaveBtn">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
 <!-- ============ Modal Pilih Isi Export ============ -->
 <div class="modal-overlay" id="exportScopeModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportScopeTitle" style="max-width:400px">
@@ -2708,10 +2744,16 @@ function load() {
       const txs = Array.isArray(p.transactions) ? p.transactions : [];
       const cleaned = txs.map(t => sanitizeTx(t)).filter(Boolean);
       const opening = (p.opening && typeof p.opening === 'object' && !Array.isArray(p.opening)) ? p.opening : {};
-      return { transactions: cleaned, opening };
+      return {
+        transactions: cleaned,
+        opening,
+        ownerName: typeof p.ownerName === 'string' ? p.ownerName.slice(0, 60) : '',
+        ownerRole: typeof p.ownerRole === 'string' ? p.ownerRole.slice(0, 60) : '',
+        ownerCompany: typeof p.ownerCompany === 'string' ? p.ownerCompany.slice(0, 60) : ''
+      };
     }
   } catch (e) { console.warn('Load failed:', e); }
-  return { transactions: [], opening: {} };
+  return { transactions: [], opening: {}, ownerName: '', ownerRole: '', ownerCompany: '' };
 }
 function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -4293,6 +4335,75 @@ document.getElementById('themeSegmented').addEventListener('click', e => {
 });
 
 /* =========================================================
+   PROFIL — NAMA PEMILIK
+   ========================================================= */
+function getOwnerName() {
+  return (state.ownerName || '').trim();
+}
+function getProfileLines() {
+  const lines = [['Nama', getOwnerName() || '-']];
+  if ((state.ownerRole || '').trim()) lines.push(['Jabatan', state.ownerRole.trim()]);
+  if ((state.ownerCompany || '').trim()) lines.push(['Perusahaan', state.ownerCompany.trim()]);
+  return lines;
+}
+function getOwnerFileSlug() {
+  const slug = getOwnerName().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return slug ? `-${slug}` : '';
+}
+function renderProfileSummary() {
+  const el = document.getElementById('profileSummary');
+  if (!el) return;
+  const name = getOwnerName();
+  const extra = [(state.ownerRole||'').trim(), (state.ownerCompany||'').trim()].filter(Boolean).join(' · ');
+  el.textContent = name ? (extra ? `${name} · ${extra}` : name) : 'Belum diisi';
+}
+function initOwnerName() {
+  [
+    ['ownerNameInput', 'ownerName'],
+    ['ownerRoleInput', 'ownerRole'],
+    ['ownerCompanyInput', 'ownerCompany']
+  ].forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = state[key] || '';
+  });
+  renderProfileSummary();
+}
+function openProfileModal() {
+  initOwnerName();
+  const overlay = document.getElementById('profileModal');
+  if (!overlay) return;
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add('open'));
+  document.body.style.overflow = 'hidden';
+}
+function closeProfileModal() {
+  const overlay = document.getElementById('profileModal');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  setTimeout(() => { overlay.hidden = true; syncBodyLock(); }, 260);
+}
+document.getElementById('profileBtn')?.addEventListener('click', openProfileModal);
+document.getElementById('profileClose')?.addEventListener('click', closeProfileModal);
+document.getElementById('profileCancelBtn')?.addEventListener('click', closeProfileModal);
+document.getElementById('profileModal')?.addEventListener('click', e => {
+  if (e.target === document.getElementById('profileModal')) closeProfileModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('profileModal')?.classList.contains('open')) closeProfileModal();
+});
+document.getElementById('profileSaveBtn')?.addEventListener('click', () => {
+  state.ownerName = document.getElementById('ownerNameInput').value.trim().slice(0, 60);
+  state.ownerRole = document.getElementById('ownerRoleInput').value.trim().slice(0, 60);
+  state.ownerCompany = document.getElementById('ownerCompanyInput').value.trim().slice(0, 60);
+  save();
+  renderProfileSummary();
+  closeProfileModal();
+  toast('Profil disimpan');
+});
+
+/* =========================================================
    EXPORT / IMPORT
    ========================================================= */
 document.getElementById('exportPdf').addEventListener('click', () => openExportScopeModal('pdf'));
@@ -4306,18 +4417,19 @@ function doExportPdf(scope) {
     const scopeLabel = getExportScopeLabel(scope);
 
     doc.setFontSize(18); doc.setFont(undefined, 'bold');
-    doc.text('Laporan Keuangan Dompet', 14, 20);
+    doc.text(scope === 'salary' ? 'Laporan Gaji' : 'Laporan Keuangan Dompet', 14, 20);
     doc.setFontSize(10); doc.setFont(undefined, 'normal');
-    doc.text(`Periode: ${getExportPeriodLabel()}`, 14, 28);
-    doc.text(`Isi: ${scopeLabel}`, 14, 34);
-    doc.text(`Dibuat: ${new Date().toLocaleString('id-ID')}`, 14, 40);
+    let hy = 28;
+    getProfileLines().forEach(([k, v]) => { doc.text(`${k}: ${v}`, 14, hy); hy += 6; });
+    doc.text(`Periode: ${getExportPeriodLabel()}`, 14, hy); hy += 6;
+    doc.text(`Isi: ${scopeLabel}`, 14, hy); hy += 6;
+    doc.text(`Dibuat: ${new Date().toLocaleString('id-ID')}`, 14, hy); hy += 10;
 
-    // Ringkasan pakai autoTable, bukan doc.text + spasi manual
     doc.setFontSize(11); doc.setFont(undefined, 'bold');
-    doc.text('Ringkasan', 14, 50);
+    doc.text('Ringkasan', 14, hy);
     doc.autoTable({
       body: buildExportSummary(scope, txs),
-      startY: 54,
+      startY: hy + 4,
       styles: { fontSize: 10, cellPadding: 3 },
       columnStyles: {
         0: { cellWidth: 90, fontStyle: 'normal' },
@@ -4357,7 +4469,7 @@ function doExportPdf(scope) {
         alternateRowStyles: { fillColor: [245, 247, 251] }
       });
     }
-    doc.save(`dompet-${getExportScopeSuffix(scope)}-${getExportFileSuffix()}.pdf`);
+    doc.save(`dompet${getOwnerFileSlug()}-${getExportScopeSuffix(scope)}-${getExportFileSuffix()}.pdf`);
     toast('PDF berhasil dibuat');
   } catch (err) { console.error(err); toast('Gagal membuat PDF', true); }
 }
@@ -4371,7 +4483,8 @@ function doExportXlsx(scope) {
     const scopeLabel = getExportScopeLabel(scope);
     const summary = buildExportSummary(scope, txs);
     const ws = XLSX.utils.aoa_to_sheet([
-      ['Laporan Keuangan Dompet'],
+      [scope === 'salary' ? 'Laporan Gaji' : 'Laporan Keuangan Dompet'],
+      ...getProfileLines().map(([k, v]) => [`${k}: ${v}`]),
       [`Periode: ${getExportPeriodLabel()}`],
       [`Isi: ${scopeLabel}`],
       [],
@@ -4391,7 +4504,7 @@ function doExportXlsx(scope) {
     ws['!cols'] = [{ wch: 16 }, { wch: 14 }, { wch: 20 }, { wch: 12 }, { wch: 32 }, { wch: 18 }];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, scope === 'salary' ? 'Gaji' : scope === 'income' ? 'Pemasukan' : scope === 'expense' ? 'Pengeluaran' : 'Laporan');
-    XLSX.writeFile(wb, `dompet-${getExportScopeSuffix(scope)}-${getExportFileSuffix()}.xlsx`);
+    XLSX.writeFile(wb, `dompet${getOwnerFileSlug()}-${getExportScopeSuffix(scope)}-${getExportFileSuffix()}.xlsx`);
     toast('Excel berhasil dibuat');
   } catch (err) { console.error(err); toast('Gagal membuat Excel', true); }
 }
@@ -4439,8 +4552,14 @@ uploadInput.addEventListener('change', e => {
           cleanedOpening[k] = Math.round(v);
         }
       });
-      state = { transactions: valid, opening: cleanedOpening };
-      save(); renderAll();
+      state = {
+        transactions: valid,
+        opening: cleanedOpening,
+        ownerName: typeof parsed.ownerName === 'string' ? parsed.ownerName.slice(0, 60) : '',
+        ownerRole: typeof parsed.ownerRole === 'string' ? parsed.ownerRole.slice(0, 60) : '',
+        ownerCompany: typeof parsed.ownerCompany === 'string' ? parsed.ownerCompany.slice(0, 60) : ''
+      };
+      save(); initOwnerName(); renderAll();
       toast(`Restore selesai — ${valid.length} transaksi${invalid ? `, ${invalid} dilewati` : ''}`);
       goToPage('dashboard');
     } catch (err) { console.error(err); toast('Gagal membaca file JSON', true); }
@@ -4453,8 +4572,8 @@ uploadInput.addEventListener('change', e => {
    ========================================================= */
 document.getElementById('resetBtn').addEventListener('click', () => {
   if (!confirm('Hapus semua data transaksi dan saldo awal? Tindakan ini tidak bisa dibatalkan.')) return;
-  state = { transactions: [], opening: {} };
-  save(); renderAll();
+  state = { transactions: [], opening: {}, ownerName: '', ownerRole: '', ownerCompany: '' };
+  save(); initOwnerName(); renderAll();
   toast('Semua data dihapus');
 });
 
@@ -4712,6 +4831,9 @@ function closeExportScopeModal() {
   setTimeout(() => { overlay.hidden = true; }, 260);
 }
 function runExportWithScope(scope) {
+  if (scope === 'salary' && !getOwnerName()) {
+    if (!confirm('Nama pemilik belum diisi di Pengaturan > Profil.\nLaporan gaji akan tampil tanpa nama.\n\nTetap download?')) return;
+  }
   if (pendingExportFormat === 'pdf') doExportPdf(scope);
   else doExportXlsx(scope);
 }
@@ -4905,6 +5027,7 @@ window.addEventListener('unhandledrejection', e => console.error('Unhandled reje
 
 buildNavs();
 initTheme();
+initOwnerName();
 setFormType('expense');
 initDateInput();
 initRangeUI();
